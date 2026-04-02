@@ -10,7 +10,7 @@ output_folder = "output"
 os.makedirs(output_folder, exist_ok=True)
 
 # Load the Model1 template
-model_df = pd.read_excel(model_file)
+model_df = pd.read_excel(model_file).iloc[0:0]
 
 # Loop through all Excel files in the data folder
 for team_file in os.listdir(data_folder):
