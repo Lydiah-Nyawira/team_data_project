@@ -1,33 +1,24 @@
 import pandas as pd
 import os
 
-# Paths
-model_file = "Model1.xlsx"
 data_folder = "data"
-output_folder = "output"
+template_file = "Model1.xlsx"
+output_file = "output/processed_teams.xlsx"
 
-# Ensure output folder exists
-os.makedirs(output_folder, exist_ok=True)
+os.makedirs("output", exist_ok=True)
 
-# Load template headers only
-model_df = pd.read_excel(model_file).iloc[0:0]
+template_df = pd.read_excel(template_file)
+template_columns = template_df.columns.tolist()
 
-# Loop through team files
-for team_file in os.listdir(data_folder):
-    if team_file.endswith(".xlsx"):
-        team_path = os.path.join(data_folder, team_file)
-        team_df = pd.read_excel(team_path)
+merged_df = pd.DataFrame(columns=template_columns)
 
-        # Append team data to template headers
-        merged_df = pd.concat([model_df, team_df], ignore_index=True)
+for file in os.listdir(data_folder):
+    if file.endswith(".xlsx"):
+        file_path = os.path.join(data_folder, file)
+        team_df = pd.read_excel(file_path)
+        team_df = team_df[template_columns]
+        team_df = team_df.dropna(subset=['TeamName'])
+        merged_df = pd.concat([merged_df, team_df], ignore_index=True)
 
-        # Drop completely empty columns
-        merged_df = merged_df.dropna(axis=1, how='all')
-
-        # Save processed file
-        output_file = os.path.join(output_folder, f"processed_{team_file}")
-        merged_df.to_excel(output_file, index=False)
-
-        print(f"Processed file saved as: {output_file}")
-
-print("All team files processed successfully!")
+merged_df.to_excel(output_file, index=False)
+print(f"Processed file saved to {output_file}")
