@@ -17,7 +17,7 @@ for file in os.listdir(data_folder):
         file_path = os.path.join(data_folder, file)
         team_df = pd.read_excel(file_path)
         team_df = team_df[template_columns]
-        team_df = team_df.dropna(subset=['TeamName'])
+        team_df = team_df.dropna(subset=['Team Name'])
         merged_df = pd.concat([merged_df, team_df], ignore_index=True)
 
 merged_df.to_excel(output_file, index=False)
